@@ -1,0 +1,161 @@
+:root {
+    --bg: #f5efe6;
+    --card: #ffffff;
+    --accent: #8b5e3c;
+    --gold: #d4af37;
+    --text: #2a2a2a;
+    --shadow: rgba(0,0,0,0.1);
+}
+
+body.dark {
+    --bg: #1a1614;
+    --card: #251f1b;
+    --text: #e8e2db;
+}
+
+* { cursor: none !important; box-sizing: border-box; }
+
+body { 
+    background: var(--bg); color: var(--text); 
+    font-family: 'Poppins', sans-serif; margin: 0; 
+    transition: background 0.6s ease; overflow-x: hidden;
+}
+
+/* CURSOR */
+.cursor-dot { position: fixed; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 1000001; }
+.cursor-outline { position: fixed; width: 45px; height: 45px; border: 2px solid var(--gold); border-radius: 50%; pointer-events: none; z-index: 1000000; transition: transform 0.2s ease-out; }
+
+/* NAVBAR */
+.navbar { background: var(--card); padding: 25px 8%; border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 1000; }
+.nav-content { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+.logo { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--accent); font-weight: 700; margin: 0; }
+.nav-actions { display: flex; gap: 15px; }
+#searchBox, #categoryFilter { padding: 10px 15px; border: 1.5px solid var(--gold); background: transparent; color: var(--text); outline: none; }
+
+/* HERO */
+.hero { padding: 100px 8% 60px; text-align: center; }
+.hero-label { text-transform: uppercase; letter-spacing: 4px; color: var(--gold); font-size: 0.8rem; font-weight: 600; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; margin: 15px 0; line-height: 1.1; }
+.hero h1 span { font-style: italic; color: var(--accent); font-weight: 400; }
+.hero p { max-width: 600px; margin: 0 auto; font-size: 1.1rem; opacity: 0.7; }
+
+/* 5-COLUMN GRID */
+.genre { padding: 40px 8% 60px; max-width: 1600px; margin: 0 auto; }
+.genre h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; border-bottom: 2px solid var(--gold); display: inline-block; padding-bottom: 8px; margin-bottom: 40px; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; }
+
+.book-card { background: var(--card); padding: 12px; transition: 0.5s cubic-bezier(0.2, 1, 0.2, 1); text-align: center; border: 1px solid transparent; }
+.book-card:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 20px 40px var(--shadow); }
+.book-frame { border: 4px solid var(--gold); background: white; margin-bottom: 15px; position: relative; }
+.book-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; }
+.book-card span { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; display: block; padding-top: 10px; }
+
+/* MODAL */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 99999; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+.modal-content { background: var(--card); padding: 50px; width: 90%; max-width: 900px; border: 1px solid var(--gold); position: relative; animation: bookOpen 0.6s ease-out; }
+@keyframes bookOpen { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+.modal-body { display: flex; gap: 50px; align-items: flex-start; }
+.modal-body .book-frame { width: 300px; flex-shrink: 0; }
+.modal-text { flex: 1; text-align: left; }
+.modal-text h3 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin: 0 0 10px; }
+.author-label { font-size: 1.3rem; color: var(--accent); display: block; margin-bottom: 10px; }
+.rating-label { color: var(--gold); font-weight: 700; display: block; margin-bottom: 25px; letter-spacing: 2px; }
+#modalDesc { line-height: 1.7; opacity: 0.8; margin-bottom: 30px; }
+#favBtn { padding: 15px 30px; background: var(--accent); color: white; border: 2px solid var(--gold); font-weight: 600; }
+.close { position: absolute; top: 20px; right: 30px; font-size: 3rem; color: var(--gold); cursor: pointer; }
+
+/* FOOTER */
+.official-footer { background: var(--card); padding: 60px 8% 30px; border-top: 4px solid var(--gold); margin-top: 50px; text-align: center; }
+.footer-grid { display: flex; justify-content: space-around; max-width: 1200px; margin: 0 auto; gap: 40px; }
+.footer-col h3 { font-family: 'Playfair Display', serif; color: var(--accent); }
+.copyright { margin-top: 40px; font-size: 0.8rem; letter-spacing: 2px; opacity: 0.6; }
+
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) { .grid { grid-template-columns: repeat(1, 1fr); } .modal-body { flex-direction: column; align-items: center; text-align: center; } }
+/* EXTENDED FOOTER STYLES */
+.official-footer {
+    background: var(--card);
+    padding: 80px 8% 40px;
+    border-top: 5px solid var(--gold);
+    margin-top: 100px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr 1fr;
+    gap: 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.footer-col h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.footer-col p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.footer-col ul li:hover {
+    color: var(--gold);
+    padding-left: 5px;
+}
+
+.newsletter-box {
+    display: flex;
+    margin-top: 15px;
+}
+
+.newsletter-box input {
+    padding: 12px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--text);
+    flex: 1;
+}
+
+.newsletter-box button {
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 0 20px;
+    font-weight: bold;
+}
+
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.social-links {
+    margin-top: 20px;
+    font-weight: 600;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 1000px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
